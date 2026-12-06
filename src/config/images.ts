@@ -18,6 +18,8 @@
 import type { StaticImageData } from "next/image";
 
 import heroGardenStageLights from "@/assets/images/hero-garden-stage-lights.webp";
+import bridalEntrySparklers from "@/assets/images/bridal-entry-sparklers.webp";
+import birthdayGardenLights from "@/assets/images/birthday-garden-lights.webp";
 import mandapFloralChandeliers from "@/assets/images/mandap-floral-chandeliers.webp";
 import mandapFortOutdoor from "@/assets/images/mandap-fort-outdoor.webp";
 import ceremonyGarlandsSeaside from "@/assets/images/ceremony-garlands-seaside.webp";
@@ -79,6 +81,20 @@ export const images = {
   heroGardenStageLights: {
     src: heroGardenStageLights,
     alt: "Evening garden celebration under a canopy of string lights, with a white floral stage, quilted lounge seating and dressed tables",
+    illustrative: false,
+    source: "supplied",
+  },
+  /** Supplied by the business. */
+  bridalEntrySparklers: {
+    src: bridalEntrySparklers,
+    alt: "Bride in a red embroidered lehenga walking down a mirrored, flower-lined aisle between cold-pyro sparklers at a palace wedding",
+    illustrative: false,
+    source: "supplied",
+  },
+  /** Supplied by the business. */
+  birthdayGardenLights: {
+    src: birthdayGardenLights,
+    alt: "Evening garden birthday setup with a black and white balloon ring around a Happy Birthday sign, fairy-light canopy and rose-topped cake table",
     illustrative: false,
     source: "supplied",
   },

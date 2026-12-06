@@ -51,7 +51,7 @@ const services: Service[] = [
     card: {
       title: "Wedding Planning",
       description: "Thoughtful planning support for your wedding days — from first ideas to the final celebration.",
-      image: images.mandapFortOutdoor,
+      image: images.bridalEntrySparklers,
     },
     hero: {
       eyebrow: "Wedding Planning",
@@ -275,7 +275,7 @@ const services: Service[] = [
     card: {
       title: "Birthday Celebrations",
       description: "Balloon installations, themed backdrops and dessert tables for birthdays of every age.",
-      image: images.birthdayPastelArch,
+      image: images.birthdayGardenLights,
     },
     hero: {
       eyebrow: "Birthday Celebrations",
