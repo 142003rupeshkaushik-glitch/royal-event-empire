@@ -17,6 +17,7 @@
  */
 import type { StaticImageData } from "next/image";
 
+import heroCelebrationLights from "@/assets/images/hero-celebration-lights.webp";
 import mandapFloralChandeliers from "@/assets/images/mandap-floral-chandeliers.webp";
 import mandapFortOutdoor from "@/assets/images/mandap-fort-outdoor.webp";
 import ceremonyGarlandsSeaside from "@/assets/images/ceremony-garlands-seaside.webp";
@@ -73,6 +74,7 @@ const pexels = (src: StaticImageData, alt: string, id: number): SiteImage => ({
 });
 
 export const images = {
+  heroCelebrationLights: pexels(heroCelebrationLights, "Outdoor celebration at golden hour with a canopy of glowing string lights, palm trees and elegantly dressed tables", 2788488),
   mandapFloralChandeliers: pexels(mandapFloralChandeliers, "Indian wedding mandap framed by pink and white floral installations and crystal chandeliers", 34079355),
   mandapFortOutdoor: pexels(mandapFortOutdoor, "Outdoor Indian wedding mandap with floral pillars and a decorated stage in a historic courtyard", 33485973),
   ceremonyGarlandsSeaside: pexels(ceremonyGarlandsSeaside, "Wedding ceremony setting with hanging jasmine and rose garlands, brass lamps and carved seating", 39797462),
