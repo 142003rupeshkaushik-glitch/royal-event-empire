@@ -74,7 +74,7 @@ limiting (`429`, 5 submissions per IP per 10 minutes) show the same fallback.
 
 ## Photography
 
-All 36 photos are **licensed demonstration images from Pexels** ([licence](https://www.pexels.com/license/): free for
+The hero, bridal-entry and garden-birthday photos were supplied by the business (`source: "supplied"`). All other photos are **licensed demonstration images from Pexels** ([licence](https://www.pexels.com/license/): free for
 commercial use). Each image's source page is recorded in `src/config/images.ts`. They are **not** events by The Royal
 Event Empire, and the site says so wherever they appear as a portfolio (gallery, home collection, service pages,
 lightbox captions).
