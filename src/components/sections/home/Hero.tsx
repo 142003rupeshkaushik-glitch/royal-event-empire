@@ -1,41 +1,20 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import { Clock, MapPin, Sparkle } from "lucide-react";
 import { images } from "@/config/images";
-import { business } from "@/config/business";
 import { EnquiryButton } from "@/components/forms/EnquiryButton";
 import { ButtonLink } from "@/components/ui/Button";
 
-/**
- * Full-bleed photographic hero with a bold, animated overlay statement.
- * All entrance animation is CSS-only (no JS required, no LCP delay) and is
- * disabled automatically under prefers-reduced-motion (see globals.css).
- */
-
-const statement = ["Let's", "Make", "Your", "Moments"];
-
-/** Delay helper for staggered CSS animations. */
-const delay = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
-
-/** Soft glowing "lantern" orbs that drift over the photo (decorative). */
-const lanterns = [
-  { className: "left-[8%] top-[18%] size-16 bg-coral/50", ms: 0 },
-  { className: "left-[46%] top-[10%] size-10 bg-cream/60", ms: 1200 },
-  { className: "right-[14%] top-[22%] size-20 bg-periwinkle/45", ms: 600 },
-  { className: "right-[30%] top-[42%] size-8 bg-cream/50", ms: 2000 },
-  { className: "left-[28%] top-[30%] size-6 bg-coral/60", ms: 2600 },
-];
-
-function OrbitBadge() {
+/** Rotating circular monogram badge (decorative). */
+function OrbitBadge({ className }: { className?: string }) {
   return (
-    <div aria-hidden="true" className="absolute right-6 top-6 hidden animate-float md:block lg:right-10 lg:top-10">
-      <div className="relative grid size-28 place-items-center rounded-full border border-cream/30 bg-ink/25 backdrop-blur-md lg:size-32">
+    <div aria-hidden="true" className={className}>
+      <div className="relative grid size-28 place-items-center rounded-full bg-cream shadow-[0_20px_50px_-25px_rgb(37_35_41/0.5)] md:size-32">
         <svg viewBox="0 0 120 120" className="absolute inset-0 size-full animate-spin-slow">
           <defs>
-            <path id="hero-orbit" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" />
+            <path id="orbit" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" />
           </defs>
-          <text className="fill-cream text-[9.2px] font-semibold uppercase tracking-[0.32em]" style={{ fontFamily: "var(--font-sans)" }}>
-            <textPath href="#hero-orbit">The Royal Event Empire · Najafgarh · Delhi ·</textPath>
+          <text className="fill-ink text-[9.2px] font-semibold uppercase tracking-[0.32em]" style={{ fontFamily: "var(--font-sans)" }}>
+            <textPath href="#orbit">The Royal Event Empire · Najafgarh · Delhi ·</textPath>
           </text>
         </svg>
         <svg viewBox="0 0 40 40" className="size-10 text-coral">
@@ -48,123 +27,86 @@ function OrbitBadge() {
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-heading" className="px-3 pb-3 md:px-5 md:pb-5">
-      <div className="relative isolate flex min-h-[calc(100svh-6rem)] overflow-hidden rounded-[2rem] bg-ink md:min-h-[44rem] md:rounded-[3rem] lg:min-h-[calc(100svh-7.5rem)]">
-        {/* Photo with slow cinematic settle */}
-        <div className="absolute inset-0 -z-20 animate-ken-burns">
-          <Image
-            src={images.heroCelebrationLights.src}
-            alt={images.heroCelebrationLights.alt}
-            fill
-            preload
-            fetchPriority="high"
-            quality={80}
-            placeholder="blur"
-            sizes="100vw"
-            className="object-cover object-[50%_30%] saturate-[1.25] contrast-[1.05]"
-          />
-        </div>
+    <section aria-labelledby="hero-heading" className="relative overflow-hidden">
+      {/* Decorative soft shapes */}
+      <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-24 size-[34rem] rounded-full bg-periwinkle/25 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 size-[26rem] rounded-full bg-mint/70 blur-3xl" />
 
-        {/* Overlays: warm sunset tint + legibility gradient */}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-br from-[#ffb36b]/45 via-coral/25 to-periwinkle/20 mix-blend-overlay" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/65 via-ink/15 to-transparent" />
-
-        {/* Drifting lantern glows */}
-        {lanterns.map((l) => (
-          <span
-            key={l.className}
-            aria-hidden="true"
-            style={delay(l.ms)}
-            className={`pointer-events-none absolute -z-10 rounded-full blur-xl animate-glow ${l.className}`}
-          />
-        ))}
-
-        <OrbitBadge />
-
-        <div className="container-site relative flex flex-col justify-end pb-12 pt-28 md:pb-16 lg:pb-20">
-          <p
-            style={delay(100)}
-            className="inline-flex w-fit animate-fade-up items-center gap-2 rounded-full border border-cream/30 bg-cream/10 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-cream backdrop-blur-md"
-          >
-            <Sparkle className="size-3.5 fill-coral text-coral" aria-hidden="true" />
+      <div className="container-site relative grid items-center gap-14 pb-20 pt-6 md:pb-28 lg:grid-cols-12 lg:gap-10 lg:pt-10">
+        <div className="relative z-10 lg:col-span-6">
+          <p className="inline-flex animate-fade-up items-center gap-2 rounded-full border border-periwinkle/50 bg-white/60 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-periwinkle-deep backdrop-blur">
+            <Sparkle className="size-3.5 fill-periwinkle text-periwinkle" aria-hidden="true" />
             Celebrations, beautifully curated
           </p>
 
-          <h1
-            id="hero-heading"
-            style={delay(200)}
-            className="mt-6 animate-fade-up text-sm font-semibold uppercase tracking-[0.22em] text-cream/85 md:text-base"
-          >
+          <h1 id="hero-heading" className="mt-7 animate-fade-up font-serif text-xl italic text-muted [animation-delay:80ms] md:text-2xl">
             Your Trusted Event Planner in Najafgarh, Delhi
           </h1>
 
-          {/* Bold animated overlay statement (decorative heading; H1 above carries SEO) */}
-          <p className="display-hero mt-5 max-w-5xl text-cream [text-shadow:0_4px_40px_rgb(37_35_41/0.45)]">
-            <span className="sr-only">Let&apos;s make your moments memorable.</span>
-            <span aria-hidden="true">
-              {statement.map((word, i) => (
-                <span key={word} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-                  <span style={delay(350 + i * 110)} className="inline-block animate-word-rise">
-                    {word}
-                  </span>
-                  &nbsp;
-                </span>
-              ))}
-              <span className="relative inline-block pb-[0.08em] align-bottom">
-                <span style={delay(350 + statement.length * 110)} className="inline-block animate-word-rise italic text-coral">
-                  Memorable.
-                </span>
-                <svg viewBox="0 0 300 24" preserveAspectRatio="none" className="absolute -bottom-1 left-0 h-[0.18em] w-[96%] text-periwinkle">
-                  <path
-                    d="M3 16C80 4 220 2 297 13"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                    pathLength={1}
-                    strokeDasharray="1"
-                    style={delay(1150)}
-                    className="animate-draw"
-                  />
-                </svg>
-              </span>
-            </span>
+          <p className="display-1 mt-4 animate-fade-up text-ink [animation-delay:160ms]">
+            Every Celebration Deserves a{" "}
+            <span className="relative inline-block italic text-periwinkle-deep">
+              Royal
+              <svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none" className="absolute -bottom-1 left-0 h-3 w-full text-coral">
+                <path d="M2 14C50 4 150 4 198 12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+              </svg>
+            </span>{" "}
+            Touch.
           </p>
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p style={delay(1000)} className="max-w-2xl animate-fade-up text-lg leading-relaxed text-cream/85 md:text-xl">
-                <strong className="font-semibold text-cream">Every celebration deserves a royal touch.</strong> From dream
-                weddings to birthdays, family functions and corporate events, we bring your special moments to life with
-                creativity, elegance, and thoughtful planning.
-              </p>
+          <p className="mt-7 max-w-xl animate-fade-up text-lg leading-relaxed text-muted [animation-delay:240ms] md:text-xl">
+            From dream weddings to unforgettable celebrations, we bring your special moments to life with creativity,
+            elegance, and thoughtful planning.
+          </p>
 
-              <div style={delay(1150)} className="mt-9 flex animate-fade-up flex-col gap-3 sm:flex-row sm:items-center">
-                <EnquiryButton size="lg">Plan Your Celebration</EnquiryButton>
-                <ButtonLink href="#featured-celebrations" variant="ghost" size="lg">
-                  Explore Our Events
-                </ButtonLink>
-              </div>
+          <div className="mt-9 flex animate-fade-up flex-col gap-3 [animation-delay:320ms] sm:flex-row sm:items-center">
+            <EnquiryButton size="lg">Plan Your Celebration</EnquiryButton>
+            <ButtonLink href="#featured-celebrations" variant="secondary" size="lg">
+              Explore Our Events
+            </ButtonLink>
+          </div>
 
-              <p style={delay(1300)} className="mt-8 flex animate-fade-up items-center gap-2.5 text-sm text-cream/80">
-                <span className="grid size-8 place-items-center rounded-full bg-cream/15 text-cream backdrop-blur">
-                  <MapPin className="size-4" aria-hidden="true" />
-                </span>
-                Your Event Planning Partner in Najafgarh, Delhi.
-              </p>
+          <p className="mt-9 flex animate-fade-up items-center gap-2.5 text-sm text-muted [animation-delay:400ms]">
+            <span className="grid size-8 place-items-center rounded-full bg-mint text-mint-deep">
+              <MapPin className="size-4" aria-hidden="true" />
+            </span>
+            Your Event Planning Partner in Najafgarh, Delhi.
+          </p>
+        </div>
+
+        <div className="relative lg:col-span-6">
+          <div className="relative mx-auto w-full max-w-[34rem] animate-fade-in lg:ml-auto lg:mr-0">
+            <div aria-hidden="true" className="absolute -inset-3 rounded-arch border border-periwinkle/60 md:-inset-4" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-arch bg-mint shadow-[0_40px_80px_-40px_rgb(37_35_41/0.55)]">
+              <Image
+                src={images.mandapFloralChandeliers.src}
+                alt={images.mandapFloralChandeliers.alt}
+                fill
+                preload
+                fetchPriority="high"
+                quality={80}
+                placeholder="blur"
+                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 34rem, 92vw"
+                className="object-cover object-[50%_45%]"
+              />
             </div>
 
-            <div style={delay(1400)} className="hidden animate-fade-up justify-end lg:col-span-5 lg:flex">
-              <div className="flex items-center gap-3 rounded-2xl border border-cream/20 bg-cream/10 px-5 py-4 text-cream backdrop-blur-md">
-                <span className="grid size-11 place-items-center rounded-full bg-mint text-mint-deep">
-                  <Clock className="size-5" aria-hidden="true" />
-                </span>
-                <span className="text-sm leading-tight">
-                  <span className="block font-semibold">Open every day</span>
-                  <span className="text-cream/80">{business.hours.display.replace("Every day, ", "")}</span>
-                </span>
+            <div className="absolute -bottom-8 -left-4 hidden w-36 overflow-hidden rounded-[1.75rem] border-[6px] border-cream shadow-xl sm:block md:-left-12 md:w-44">
+              <div className="relative aspect-[3/4]">
+                <Image src={images.ceremonyPillarDetails.src} alt={images.ceremonyPillarDetails.alt} fill sizes="11rem" quality={70} className="object-cover" />
               </div>
+            </div>
+
+            <OrbitBadge className="absolute -top-6 left-2 animate-float md:-left-10 md:top-10" />
+
+            <div className="absolute -right-2 bottom-10 flex items-center gap-3 rounded-2xl bg-cream/95 px-4 py-3 shadow-lg backdrop-blur md:-right-6">
+              <span className="grid size-10 place-items-center rounded-full bg-mint text-mint-deep">
+                <Clock className="size-5" aria-hidden="true" />
+              </span>
+              <span className="text-sm leading-tight">
+                <span className="block font-semibold text-ink">Open every day</span>
+                <span className="text-muted">8:00 AM – 11:00 PM</span>
+              </span>
             </div>
           </div>
         </div>

@@ -74,7 +74,7 @@ limiting (`429`, 5 submissions per IP per 10 minutes) show the same fallback.
 
 ## Photography
 
-All 37 photos are **licensed demonstration images from Pexels** ([licence](https://www.pexels.com/license/): free for
+All 36 photos are **licensed demonstration images from Pexels** ([licence](https://www.pexels.com/license/): free for
 commercial use). Each image's source page is recorded in `src/config/images.ts`. They are **not** events by The Royal
 Event Empire, and the site says so wherever they appear as a portfolio (gallery, home collection, service pages,
 lightbox captions).
@@ -123,7 +123,7 @@ Once every portfolio photo is your own, also remove or reword `IllustrativeNote`
 - Skip link, visible focus states and keyboard support throughout: modal, lightbox (arrow keys, Escape, swipe), drawer (focus trap, Escape) and FAQ.
 - `prefers-reduced-motion` turns off smooth scrolling, decorative animation and Framer Motion transforms.
 - Every page is prerendered statically. The hero image is preloaded; all other images lazy-load with blur placeholders and responsive `sizes`.
-- Fonts are self-hosted through `next/font` (Cormorant Garamond, DM Sans, and Playfair Display for the bold hero statement).
+- Fonts are self-hosted through `next/font` (Cormorant Garamond and DM Sans).
 - Colour contrast: coral and periwinkle buttons use charcoal text. `-deep` shades exist only for small text. The supplied muted grey `#6D6866` was darkened slightly to `#635E5C` so small text passes 4.5:1 on mint and periwinkle backgrounds.
 
 ## Project structure
