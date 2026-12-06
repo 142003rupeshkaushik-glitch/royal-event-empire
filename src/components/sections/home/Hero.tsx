@@ -43,14 +43,9 @@ export function Hero() {
             Your Trusted Event Planner in Najafgarh, Delhi
           </h1>
 
-          <p className="display-1 mt-4 animate-fade-up font-semibold text-ink [animation-delay:160ms]">
+          <p className="display-1 mt-4 animate-fade-up font-bold text-ink [-webkit-text-stroke:0.012em_currentColor] [animation-delay:160ms]">
             Every Celebration Deserves a{" "}
-            <span className="relative inline-block text-periwinkle-deep">
-              Royal
-              <svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none" className="absolute -bottom-1 left-0 h-3 w-full text-coral">
-                <path d="M2 14C50 4 150 4 198 12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-              </svg>
-            </span>{" "}
+            <span className="font-bold text-periwinkle-deep">Royal</span>{" "}
             Touch.
           </p>
 
