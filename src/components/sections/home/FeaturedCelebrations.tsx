@@ -16,8 +16,8 @@ export function IllustrativeNote({ className, align = "center" }: { className?: 
     >
       <Info className="mt-0.5 size-4 shrink-0 text-periwinkle-deep" aria-hidden="true" />
       <span>
-        Illustrative photography (licensed from Pexels) showing styles you can discuss with us. These are not events
-        produced by The Royal Event Empire — our own celebration photos will be added here.
+        Some photos here are illustrative photography (licensed from Pexels) showing styles you can discuss with us.
+        Those are not events produced by The Royal Event Empire and are labelled as illustrative when opened.
       </span>
     </p>
   );

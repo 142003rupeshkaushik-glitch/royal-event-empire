@@ -24,8 +24,8 @@ export type GalleryItem = {
 };
 
 export const galleryItems: GalleryItem[] = [
-  { id: "bridal-entry", image: images.bridalEntrySparklers, category: "Weddings", caption: "Bridal entry between sparklers", span: "tall" },
-  { id: "birthday-garden", image: images.birthdayGardenLights, category: "Birthdays", caption: "Black & white garden birthday", span: "tall" },
+  { id: "bridal-entry", image: images.bridalEntrySparklers, category: "Weddings", caption: "Bridal entry between sparklers", span: "tall", featured: true },
+  { id: "birthday-garden", image: images.birthdayGardenLights, category: "Birthdays", caption: "Black & white garden birthday", span: "tall", featured: true },
   { id: "mandap-chandeliers", image: images.mandapFloralChandeliers, category: "Weddings", caption: "Floral mandap with chandeliers", span: "wide", featured: true },
   { id: "haldi-petals", image: images.haldiPetalShower, category: "Haldi", caption: "A shower of haldi petals", span: "tall", featured: true },
   { id: "mehendi-backdrop", image: images.mehendiBackdrop, category: "Mehendi", caption: "Festive mehendi backdrop", span: "tall", featured: true },
