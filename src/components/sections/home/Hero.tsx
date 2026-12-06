@@ -39,13 +39,13 @@ export function Hero() {
             Celebrations, beautifully curated
           </p>
 
-          <h1 id="hero-heading" className="mt-7 animate-fade-up font-serif text-xl italic text-muted [animation-delay:80ms] md:text-2xl">
+          <h1 id="hero-heading" className="mt-7 animate-fade-up font-serif text-xl font-semibold text-muted [animation-delay:80ms] md:text-2xl">
             Your Trusted Event Planner in Najafgarh, Delhi
           </h1>
 
-          <p className="display-1 mt-4 animate-fade-up text-ink [animation-delay:160ms]">
+          <p className="display-1 mt-4 animate-fade-up font-semibold text-ink [animation-delay:160ms]">
             Every Celebration Deserves a{" "}
-            <span className="relative inline-block italic text-periwinkle-deep">
+            <span className="relative inline-block text-periwinkle-deep">
               Royal
               <svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none" className="absolute -bottom-1 left-0 h-3 w-full text-coral">
                 <path d="M2 14C50 4 150 4 198 12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
@@ -79,15 +79,15 @@ export function Hero() {
             <div aria-hidden="true" className="absolute -inset-3 rounded-arch border border-periwinkle/60 md:-inset-4" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-arch bg-mint shadow-[0_40px_80px_-40px_rgb(37_35_41/0.55)]">
               <Image
-                src={images.mandapFloralChandeliers.src}
-                alt={images.mandapFloralChandeliers.alt}
+                src={images.heroGardenStageLights.src}
+                alt={images.heroGardenStageLights.alt}
                 fill
                 preload
                 fetchPriority="high"
                 quality={80}
                 placeholder="blur"
                 sizes="(min-width: 1024px) 40vw, (min-width: 640px) 34rem, 92vw"
-                className="object-cover object-[50%_45%]"
+                className="object-cover object-[50%_55%]"
               />
             </div>
 

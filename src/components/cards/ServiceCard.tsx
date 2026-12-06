@@ -6,7 +6,7 @@ import { serviceHref } from "@/config/services";
 import { cn } from "@/lib/cn";
 
 /** Photo-led service card. The whole card is one link (title is the accessible name). */
-export function ServiceCard({ service, index, className }: { service: Service; index: number; className?: string }) {
+export function ServiceCard({ service, className }: { service: Service; className?: string }) {
   return (
     <article className={cn("group relative", className)}>
       <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-mint">
@@ -20,9 +20,6 @@ export function ServiceCard({ service, index, className }: { service: Service; i
           className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-royal)] group-hover:scale-[1.07]"
         />
         <span aria-hidden="true" className="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/10" />
-        <span aria-hidden="true" className="absolute left-4 top-4 rounded-full bg-cream/90 px-3 py-1 font-serif text-sm italic text-ink backdrop-blur">
-          {String(index + 1).padStart(2, "0")}
-        </span>
       </div>
       <div className="mt-6 flex items-start justify-between gap-6 px-1">
         <div>

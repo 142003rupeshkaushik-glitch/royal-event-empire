@@ -17,6 +17,7 @@
  */
 import type { StaticImageData } from "next/image";
 
+import heroGardenStageLights from "@/assets/images/hero-garden-stage-lights.webp";
 import mandapFloralChandeliers from "@/assets/images/mandap-floral-chandeliers.webp";
 import mandapFortOutdoor from "@/assets/images/mandap-fort-outdoor.webp";
 import ceremonyGarlandsSeaside from "@/assets/images/ceremony-garlands-seaside.webp";
@@ -59,7 +60,8 @@ export type SiteImage = {
   alt: string;
   /** true = demonstration/stock photo, not the company's own event. */
   illustrative: boolean;
-  source: "pexels" | "own";
+  /** "supplied" = provided by the business for the site; confirm usage rights before replacing. */
+  source: "pexels" | "own" | "supplied";
   /** Original page, kept for licence records. */
   sourceUrl?: string;
 };
@@ -73,6 +75,13 @@ const pexels = (src: StaticImageData, alt: string, id: number): SiteImage => ({
 });
 
 export const images = {
+  /** Home hero. Supplied by the business (not a Pexels photo). */
+  heroGardenStageLights: {
+    src: heroGardenStageLights,
+    alt: "Evening garden celebration under a canopy of string lights, with a white floral stage, quilted lounge seating and dressed tables",
+    illustrative: false,
+    source: "supplied",
+  },
   mandapFloralChandeliers: pexels(mandapFloralChandeliers, "Indian wedding mandap framed by pink and white floral installations and crystal chandeliers", 34079355),
   mandapFortOutdoor: pexels(mandapFortOutdoor, "Outdoor Indian wedding mandap with floral pillars and a decorated stage in a historic courtyard", 33485973),
   ceremonyGarlandsSeaside: pexels(ceremonyGarlandsSeaside, "Wedding ceremony setting with hanging jasmine and rose garlands, brass lamps and carved seating", 39797462),

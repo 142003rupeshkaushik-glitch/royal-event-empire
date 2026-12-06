@@ -138,7 +138,7 @@ export function ServicePageTemplate({ slug }: { slug: string }) {
             <ul className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (
                 <li key={r.slug}>
-                  <ServiceCard service={r} index={orderedServices.indexOf(r)} />
+                  <ServiceCard service={r} />
                 </li>
               ))}
             </ul>

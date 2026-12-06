@@ -37,7 +37,7 @@ export function ServicesGrid({
         <RevealGroup as="ul" className="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-y-20">
           {services.map((service, i) => (
             <RevealItem as="li" key={service.slug} className={i % 3 === 1 ? "lg:translate-y-14" : undefined}>
-              <ServiceCard service={service} index={i} />
+              <ServiceCard service={service} />
             </RevealItem>
           ))}
         </RevealGroup>
